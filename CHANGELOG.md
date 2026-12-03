@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Immergas Dominus integration, created from the Gladys JavaScript template.
+- Boiler device (room, hot water and outdoor temperatures, heating and hot water targets, fault code) read through the Dominus Wi-Fi module.
+- Scene triggers (boiler fault, fault cleared, mode changed), scene actions (set the mode, set the hot water target, read now) and a dashboard widget.
+- Descriptions and texts in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices, the Open-Meteo example and their tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-immergas-dominus/commits/main

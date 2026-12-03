@@ -1,6 +1,6 @@
 # Immergas Dominus
 
-Immergas Dominus-Integration für Gladys Assistant.
+Immergas-Heizkessel über das Dominus-WLAN-Modul überwachen und steuern.
 
 ## Installation
 
@@ -10,12 +10,22 @@ Immergas Dominus-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+1. Öffnen Sie den Tab **Konfiguration** und tragen Sie ein: die **Adresse des Moduls** (IP oder Hostname), den **Port** (standardmäßig 2000), die auf dem Modul aufgedruckte **MAC-Adresse** und sein **Passwort**.
+2. Klicken Sie auf **Verbindung testen** und speichern Sie.
+3. Starten Sie unter **Geräte** eine Suche und fügen Sie den Heizkessel hinzu.
 
-## Verwendung
+## Nutzung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Das Gerät liefert Raumtemperatur, Heizungs-Sollwert (änderbar), Warmwassertemperatur und -Sollwert (änderbar), Außentemperatur (bei angeschlossenem Fühler) und Störungscode (0 = keine). Die Werte werden standardmäßig jede Minute gelesen; das Intervall ist in der Konfiguration einstellbar.
+
+**Wichtig:** Das Modul akzeptiert nur eine Verbindung gleichzeitig. Gladys öffnet für jede Abfrage kurz eine Verbindung und schließt sie wieder, die Immergas-App kann in diesem Moment abgelehnt werden.
+
+## Szenen und Dashboards
+
+- **Auslöser:** Heizkesselstörung, Störung behoben, Modus geändert (Standby, Sommer, Kühlen, Winter).
+- **Aktionen:** Heizkesselmodus ändern, Warmwasser-Sollwert setzen (30 bis 65 °C), Heizkessel jetzt lesen.
+- **Widget:** _Heizkessel_ mit Raum- und Warmwassertemperatur, Modus, Störung und Modus-Tasten.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-immergas-dominus/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-immergas-dominus/issues).

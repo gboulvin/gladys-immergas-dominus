@@ -3,177 +3,499 @@
   "type": "device",
   "name": "Immergas Dominus",
   "description": {
-    "en": "Chaudières Immergas",
-    "fr": "Intégration Immergas Dominus pour Gladys Assistant.",
-    "de": "Immergas Dominus-Integration für Gladys Assistant.",
-    "es": "Integración de Immergas Dominus para Gladys Assistant."
+    "en": "Monitor and control your Immergas boiler through its Dominus Wi-Fi module",
+    "fr": "Pilotez votre chaudière Immergas via son module Wi-Fi Dominus",
+    "de": "Immergas-Heizkessel über das Dominus-WLAN-Modul überwachen und steuern",
+    "es": "Supervise y controle su caldera Immergas con el módulo Wi-Fi Dominus"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-immergas-dominus:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-immergas-dominus/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The integration talks to the Dominus Wi-Fi module of your boiler on your home network. Give its address, MAC and password. The module accepts one connection at a time: the Immergas app may be refused while Gladys reads.",
+        "fr": "L'intégration dialogue avec le module Wi-Fi Dominus de votre chaudière sur le réseau local. Indiquez son adresse, sa MAC et son mot de passe. Le module n'accepte qu'une connexion à la fois : l'application Immergas peut être refusée pendant une lecture de Gladys.",
+        "de": "Die Integration spricht im Heimnetz mit dem Dominus-WLAN-Modul Ihres Heizkessels. Geben Sie Adresse, MAC und Passwort an. Das Modul akzeptiert nur eine Verbindung: Die Immergas-App kann während einer Gladys-Abfrage abgelehnt werden.",
+        "es": "La integración habla con el módulo Wi-Fi Dominus de su caldera en la red local. Indique su dirección, MAC y contraseña. El módulo acepta una sola conexión: la app de Immergas puede ser rechazada mientras Gladys lee."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "text",
+      "label": {
+        "en": "Module address",
+        "fr": "Adresse du module",
+        "de": "Adresse des Moduls",
+        "es": "Dirección del módulo"
+      },
+      "description": {
+        "en": "IP address or host name of the Dominus module.",
+        "fr": "Adresse IP ou nom d'hôte du module Dominus.",
+        "de": "IP-Adresse oder Hostname des Dominus-Moduls.",
+        "es": "Dirección IP o nombre de host del módulo Dominus."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "TCP port of the module (2000 by default).",
+        "fr": "Port TCP du module (2000 par défaut).",
+        "de": "TCP-Port des Moduls (standardmäßig 2000).",
+        "es": "Puerto TCP del módulo (2000 por defecto)."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 2000,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "mac",
+      "type": "text",
+      "label": {
+        "en": "MAC address",
+        "fr": "Adresse MAC",
+        "de": "MAC-Adresse",
+        "es": "Dirección MAC"
+      },
+      "description": {
+        "en": "MAC address printed on the module. It identifies your boiler in Gladys.",
+        "fr": "Adresse MAC imprimée sur le module. Elle identifie votre chaudière dans Gladys.",
+        "de": "Auf dem Modul aufgedruckte MAC-Adresse. Sie identifiziert Ihren Heizkessel in Gladys.",
+        "es": "Dirección MAC impresa en el módulo. Identifica su caldera en Gladys."
+      },
+      "placeholder": {
+        "en": "e.g. AA:BB:CC:DD:EE:FF",
+        "fr": "ex. AA:BB:CC:DD:EE:FF",
+        "de": "z. B. AA:BB:CC:DD:EE:FF",
+        "es": "p. ej. AA:BB:CC:DD:EE:FF"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Module password",
+        "fr": "Mot de passe du module",
+        "de": "Passwort des Moduls",
+        "es": "Contraseña del módulo"
+      },
+      "description": {
+        "en": "Password of the Dominus module.",
+        "fr": "Mot de passe du module Dominus.",
+        "de": "Passwort des Dominus-Moduls.",
+        "es": "Contraseña del módulo Dominus."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the boiler is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la chaudière, en secondes (une minute minimum).",
+        "de": "Wie oft der Heizkessel gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la caldera, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "boiler_fault",
+      "label": {
+        "en": "Boiler fault",
+        "fr": "Défaut de la chaudière",
+        "de": "Heizkesselstörung",
+        "es": "Avería de la caldera"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The boiler reports a fault.",
+        "fr": "La chaudière signale un défaut.",
+        "de": "Der Heizkessel meldet eine Störung.",
+        "es": "La caldera señala una avería."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Heizkessel",
+            "es": "Caldera"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "fault_code",
+          "type": "number",
+          "label": {
+            "en": "Fault code",
+            "fr": "Code défaut",
+            "de": "Störungscode",
+            "es": "Código de avería"
+          }
+        }
+      ]
+    },
+    {
+      "key": "boiler_fault_cleared",
+      "label": {
+        "en": "Boiler fault cleared",
+        "fr": "Défaut effacé",
+        "de": "Störung behoben",
+        "es": "Avería resuelta"
+      },
+      "description": {
+        "en": "The boiler no longer reports a fault.",
+        "fr": "La chaudière ne signale plus de défaut.",
+        "de": "Der Heizkessel meldet keine Störung mehr.",
+        "es": "La caldera ya no señala una avería."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Heizkessel",
+            "es": "Caldera"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mode_changed",
+      "label": {
+        "en": "Mode changed",
+        "fr": "Mode modifié",
+        "de": "Modus geändert",
+        "es": "Modo cambiado"
+      },
+      "description": {
+        "en": "The operation mode of the boiler changed.",
+        "fr": "Le mode de fonctionnement de la chaudière a changé.",
+        "de": "Der Betriebsmodus des Heizkessels hat sich geändert.",
+        "es": "El modo de funcionamiento de la caldera cambió."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Heizkessel",
+            "es": "Caldera"
+          }
         },
         {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "Veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            },
+            {
+              "value": "summer",
+              "label": {
+                "en": "Summer",
+                "fr": "Été",
+                "de": "Sommer",
+                "es": "Verano"
+              }
+            },
+            {
+              "value": "cooling",
+              "label": {
+                "en": "Cooling",
+                "fr": "Refroidissement",
+                "de": "Kühlen",
+                "es": "Refrigeración"
+              }
+            },
+            {
+              "value": "winter",
+              "label": {
+                "en": "Winter",
+                "fr": "Hiver",
+                "de": "Winter",
+                "es": "Invierno"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_mode",
+      "label": {
+        "en": "Set the boiler mode",
+        "fr": "Changer le mode de la chaudière",
+        "de": "Heizkesselmodus ändern",
+        "es": "Cambiar el modo de la caldera"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Switch the boiler to standby, summer, cooling or winter.",
+        "fr": "Passe la chaudière en veille, été, refroidissement ou hiver.",
+        "de": "Schaltet den Heizkessel auf Standby, Sommer, Kühlen oder Winter.",
+        "es": "Cambia la caldera a espera, verano, refrigeración o invierno."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "Veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            },
+            {
+              "value": "summer",
+              "label": {
+                "en": "Summer",
+                "fr": "Été",
+                "de": "Sommer",
+                "es": "Verano"
+              }
+            },
+            {
+              "value": "cooling",
+              "label": {
+                "en": "Cooling",
+                "fr": "Refroidissement",
+                "de": "Kühlen",
+                "es": "Refrigeración"
+              }
+            },
+            {
+              "value": "winter",
+              "label": {
+                "en": "Winter",
+                "fr": "Hiver",
+                "de": "Winter",
+                "es": "Invierno"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_dhw_target",
+      "label": {
+        "en": "Set the hot water target",
+        "fr": "Régler la consigne d'eau chaude",
+        "de": "Warmwasser-Solltemperatur setzen",
+        "es": "Fijar la consigna de agua caliente"
+      },
+      "description": {
+        "en": "Set the hot water temperature to reach (30 to 65 °C).",
+        "fr": "Règle la température d'eau chaude à atteindre (30 à 65 °C).",
+        "de": "Legt die Warmwassertemperatur fest (30 bis 65 °C).",
+        "es": "Fija la temperatura del agua caliente (30 a 65 °C)."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "default": 50,
+          "min": 30,
+          "max": 65
+        }
+      ],
+      "outputs": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Target set (°C)",
+            "fr": "Consigne réglée (°C)",
+            "de": "Eingestellter Sollwert (°C)",
+            "es": "Consigna fijada (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "label": {
+        "en": "Read the boiler now",
+        "fr": "Lire la chaudière maintenant",
+        "de": "Heizkessel jetzt lesen",
+        "es": "Leer la caldera ahora"
+      },
+      "description": {
+        "en": "Read the boiler immediately and update its values.",
+        "fr": "Lit la chaudière tout de suite et met à jour ses valeurs.",
+        "de": "Liest den Heizkessel sofort und aktualisiert die Werte.",
+        "es": "Lee la caldera de inmediato y actualiza sus valores."
+      },
+      "timeout_seconds": 30,
+      "fields": [],
+      "outputs": [
+        {
+          "key": "fault_code",
+          "type": "number",
+          "label": {
+            "en": "Fault code (0 = none)",
+            "fr": "Code défaut (0 = aucun)",
+            "de": "Störungscode (0 = keine)",
+            "es": "Código de avería (0 = ninguno)"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "boiler_status",
+      "label": {
+        "en": "Boiler",
+        "fr": "Chaudière",
+        "de": "Heizkessel",
+        "es": "Caldera"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Room and hot water temperatures, mode, fault and mode buttons.",
+        "fr": "Températures pièce et eau chaude, mode, défaut et boutons de mode.",
+        "de": "Raum- und Warmwassertemperatur, Modus, Störung und Modus-Tasten.",
+        "es": "Temperaturas de habitación y agua caliente, modo, avería y botones de modo."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }
