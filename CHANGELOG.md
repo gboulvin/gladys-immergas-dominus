@@ -17,6 +17,10 @@ the notes of the version's GitHub Release.
 - Scene triggers (boiler fault, fault cleared, mode changed), scene actions (set the mode, set the hot water target, read now) and a dashboard widget.
 - Descriptions and texts in English, French, German and Spanish.
 
+### Fixed
+
+- The `host` and `mac` configuration fields use the `string` type (`text` is not a valid type, the store refused the manifest).
+
 ### Removed
 
 - The template demo devices, the Open-Meteo example and their tests.
