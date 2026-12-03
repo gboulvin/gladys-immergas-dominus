@@ -33,7 +33,7 @@
     },
     {
       "key": "host",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Module address",
         "fr": "Adresse du module",
@@ -76,7 +76,7 @@
     },
     {
       "key": "mac",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "MAC address",
         "fr": "Adresse MAC",
