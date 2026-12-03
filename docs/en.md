@@ -1,6 +1,6 @@
 # Immergas Dominus
 
-Chaudières Immergas
+Monitor and control your Immergas boiler through its Dominus Wi-Fi module.
 
 ## Installation
 
@@ -10,11 +10,21 @@ Chaudières Immergas
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+1. Open the **Configuration** tab and fill in: the **module address** (IP or host name), the **port** (2000 by default), the **MAC address** printed on the module and its **password**.
+2. Click **Test the connection**, then save.
+3. In **Devices**, run a scan and add the boiler.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The boiler device exposes the room temperature, the heating target (writable), the hot water temperature and target (writable), the outdoor temperature (when a probe is wired) and the fault code (0 = none). Values are read every minute by default; change the interval in the configuration.
+
+**Important:** the module accepts one connection at a time. Gladys opens a short connection for each read and closes it, but the Immergas app can be refused during that moment.
+
+## Scenes and dashboards
+
+- **Triggers:** boiler fault, fault cleared, mode changed (standby, summer, cooling, winter).
+- **Actions:** set the boiler mode, set the hot water target (30 to 65 °C), read the boiler now.
+- **Widget:** _Boiler_, with room and hot water temperatures, mode, fault and mode buttons.
 
 ## Help
 
